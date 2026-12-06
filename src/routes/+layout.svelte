@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.ico';
 	import Header from '$lib/Header.svelte';
@@ -18,9 +19,11 @@
 	<meta name="twitter:image" content="/cat.jpg" />
 </svelte:head>
 
-<div class="mx-auto max-w-2xl px-4 pb-12">
-	<Header />
-	<main>
+<div class="site-shell" class:home-shell={page.route.id === '/'}>
+	{#if page.route.id !== '/'}
+		<Header />
+	{/if}
+	<main class="site-main">
 		{@render children()}
 	</main>
 </div>
